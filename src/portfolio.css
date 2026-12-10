@@ -107,11 +107,26 @@
 }
 
 .hero-background {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
   border-bottom: 1px solid var(--line);
   background:
-    radial-gradient(ellipse at 77% 55%, #30371e 0%, transparent 46%),
-    linear-gradient(#ffffff08 1px, transparent 1px) center top / 52px 52px,
-    linear-gradient(90deg, #ffffff08 1px, transparent 1px) center top / 52px 52px;
+    radial-gradient(ellipse at 84% 18%, #223324 0%, transparent 52%),
+    linear-gradient(#dbfca310 1px, transparent 1px) center top / 48px 48px,
+    linear-gradient(90deg, #dbfca310 1px, transparent 1px) center top / 48px 48px,
+    #0c1010;
+}
+
+.hero-atmosphere {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 79% 60%, #83aa3b33, transparent 57%),
+    repeating-linear-gradient(118deg, transparent 0 20px, #ddfd7524 21px 22px, transparent 23px 32px);
+  mask-image: linear-gradient(118deg, transparent 44%, #0009 66%, #000 100%);
 }
 
 .hero {
@@ -151,7 +166,18 @@
   line-height: .82;
   letter-spacing: -.07em;
 }
-.hero h1 > span { display: block; color: var(--acid); }
+.hero h1 > span { display: block; }
+.hero-surname { color: var(--acid); }
+.hero-surname::after {
+  display: inline-block;
+  content: '';
+  background: var(--acid);
+  width: .28em;
+  height: .038em;
+  margin-left: .14em;
+  vertical-align: .05em;
+  box-shadow: 0 0 .22em #deff7766;
+}
 .hero-period { margin-left: .015em; }
 .hero-summary { max-width: 36ch; color: #c6c9bd; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.45; }
 .hero-actions { flex-wrap: wrap; gap: 12px 27px; margin-top: 29px; }
@@ -170,15 +196,29 @@
 .text-action { color: var(--paper); }
 .text-action span { color: var(--acid); }
 
-.portrait { margin: 0; width: min(100%, 390px); justify-self: end; }
+.portrait { margin: 0; width: min(100%, 420px); justify-self: end; }
+.portrait-stage {
+  position: relative;
+  perspective: 1000px;
+}
+.portrait-stage::before {
+  position: absolute;
+  inset: 8px -12px -9px 11px;
+  content: '';
+  border: 1px solid #bdde6855;
+  background: repeating-linear-gradient(126deg, #a9c95e14 0 2px, transparent 2px 6px);
+  transform: skewY(-2deg);
+}
+
 .portrait-frame {
   position: relative;
   display: grid;
   place-items: center;
   aspect-ratio: .98;
   isolation: isolate;
-  border: 1px solid #4e5940;
-  background: radial-gradient(ellipse at 50% 45%, #59633c, #202616 73%);
+  border: 1px solid #71844b;
+  background: radial-gradient(ellipse at 50% 45%, #59633c, #17231b 73%);
+  box-shadow: 0 22px 52px #060e0999, 0 0 36px #adf35a1c;
 }
 
 .portrait-frame img {
@@ -189,18 +229,37 @@
   max-width: none;
   object-fit: cover;
   object-position: center 36%;
-  filter: grayscale(1) brightness(.9) contrast(1.14);
-  opacity: .86;
-  transform: translate(var(--pointer-x, 0), var(--pointer-y, 0));
-  transition: transform .2s ease-out;
+  filter: grayscale(1) brightness(.94) contrast(1.19);
+  opacity: .92;
 }
 
 .portrait-frame::after {
   position: absolute;
   inset: 13px;
   content: '';
-  background: repeating-linear-gradient(0deg, #10111124 0 1px, transparent 1px 4px), linear-gradient(25deg, #20261370, #d9fb6224 70%);
+  background: repeating-linear-gradient(0deg, #10111128 0 1px, transparent 1px 4px), linear-gradient(25deg, #132a1dc2, #d9fb6224 75%);
   pointer-events: none;
+}
+.portrait-ring::before {
+  position: absolute;
+  inset: -7px;
+  content: '';
+  border: 1px solid transparent;
+  border-top-color: #eaffaf;
+  border-right-color: #eaffaf75;
+  border-radius: 50%;
+  transform: rotate(-25deg);
+}
+.portrait-ring::after {
+  position: absolute;
+  top: 8%;
+  right: 12%;
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: #edffbb;
+  border-radius: 50%;
+  box-shadow: 0 0 13px 2px #d2ff78;
 }
 
 .portrait-ring {
@@ -217,7 +276,7 @@
 .portrait-cross { position: absolute; z-index: 1; color: var(--acid); font: 19px/1 var(--mono); }
 .portrait-cross-top { top: 6px; left: 7px; }
 .portrait-cross-bottom { bottom: 6px; right: 7px; }
-.portrait figcaption { display: flex; justify-content: space-between; gap: 12px; margin-top: 13px; color: #bcc5a8; font: 11px var(--mono); }
+.portrait figcaption { display: flex; justify-content: space-between; gap: 12px; margin-top: 21px; color: #bcc5a8; font: 11px var(--mono); }
 
 .page-section { padding-block: 73px; border-bottom: 1px solid var(--line); }
 .section-heading { margin-bottom: 29px; }
@@ -262,7 +321,7 @@
 .project-category { color: var(--acid); font: 11px var(--mono); text-transform: uppercase; letter-spacing: .1em; }
 .project-body h3 { margin: 7px 30px 5px 0; font-size: clamp(24px, 2.3vw, 35px); font-weight: 700; line-height: 1; letter-spacing: -.055em; }
 .project-description { color: #c3c7bd; font-size: 15px; line-height: 1.45; margin-bottom: 17px; }
-.project-result { color: var(--acid); font: 11px/1.5 var(--mono); margin-bottom: 11px; }
+.project-result { align-self: start; color: var(--acid); background: #d9fb6210; border-left: 2px solid var(--acid); padding: 5px 7px; font: 11px/1.5 var(--mono); margin-bottom: 11px; }
 .project-stack { margin-top: auto; color: var(--muted); font: 11px/1.5 var(--mono); }
 .project-button { align-self: end; order: -1; margin: -4px -5px -28px 0; width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--line); }
 .project-button::after { position: absolute; inset: 0; content: ''; }
@@ -285,9 +344,14 @@
     #141617;
 }
 
-.project-grid[data-featured='true'] .project-card[data-benchmark='true'] .project-art { height: clamp(175px, 17vw, 235px); }
-.art-figure { position: relative; display: grid; place-items: center; width: min(70%, 330px); height: 82%; transition: transform .4s ease; }
-.project-card:hover .art-figure { transform: scale(1.05); }
+.project-grid[data-featured='true'] .project-card[data-benchmark='true'] .project-art {
+  height: clamp(175px, 18vw, 244px);
+  background:
+    radial-gradient(ellipse at 52% 57%, color-mix(in srgb, var(--art) 35%, #111316), transparent 66%),
+    radial-gradient(circle, color-mix(in srgb, var(--art) 42%, transparent) 1px, transparent 1px) center / 18px 18px,
+    #121618;
+}
+.art-figure { position: relative; display: grid; place-items: center; width: min(70%, 330px); height: 82%; }
 .art-corner { position: absolute; width: 15px; height: 15px; opacity: .75; }
 .art-corner-top { left: 12px; top: 12px; border-top: 1px solid; border-left: 1px solid; }
 .art-corner-bottom { right: 12px; bottom: 12px; border-bottom: 1px solid; border-right: 1px solid; }

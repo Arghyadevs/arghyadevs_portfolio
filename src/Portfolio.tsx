@@ -11,6 +11,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { projectCategories, projects } from './projects'
 import Testimonials from './Testimonials'
 import './portfolio.css'
+import './portfolio-motion.css'
 
 const email = 'arghyadip.info@gmail.com'
 const github = 'https://github.com/Arghyadevs'
@@ -57,54 +58,77 @@ function ProjectArt({ project }: { project: Project }) {
           <i key={index} style={{ '--step': index } as CSSProperties} />
         ))}
       </div>
+      <span className="art-light" />
       <span className="art-corner art-corner-top" />
       <span className="art-corner art-corner-bottom" />
     </div>
   )
 }
 
-function movePortrait(event: PointerEvent<HTMLDivElement>) {
-  if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+function trackPointer(event: PointerEvent<HTMLElement>) {
+  if (event.pointerType !== 'mouse' || !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return
   const frame = event.currentTarget
   const bounds = frame.getBoundingClientRect()
-  frame.style.setProperty('--pointer-x', `${((event.clientX - bounds.left) / bounds.width - 0.5) * 18}px`)
-  frame.style.setProperty('--pointer-y', `${((event.clientY - bounds.top) / bounds.height - 0.5) * 18}px`)
+  const x = (event.clientX - bounds.left) / bounds.width
+  const y = (event.clientY - bounds.top) / bounds.height
+  frame.style.setProperty('--pointer-x', String(Math.min(1, Math.max(0, x))))
+  frame.style.setProperty('--pointer-y', String(Math.min(1, Math.max(0, y))))
 }
 
-function resetPortrait(event: PointerEvent<HTMLDivElement>) {
+function resetPointer(event: PointerEvent<HTMLElement>) {
   event.currentTarget.style.removeProperty('--pointer-x')
   event.currentTarget.style.removeProperty('--pointer-y')
 }
 
 function Hero() {
   return (
-    <section id="top" className="hero page-width" aria-labelledby="hero-title">
-      <div className="hero-intro">
-        <p className="eyebrow"><span className="signal" /> Full-stack developer / Applied AI</p>
-        <h1 id="hero-title">Arghyadip<span>Pakhira<span className="hero-period">.</span></span></h1>
-        <p className="hero-summary">I build web apps and AI systems, from semantic search to the tools people use to get things done.</p>
-        <div className="hero-actions">
-          <a className="primary-action" href="#projects">Explore my work <span aria-hidden="true">↓</span></a>
-          <a className="text-action" href={resume} target="_blank" rel="noreferrer">View résumé <Arrow diagonal /></a>
+    <div className="hero-background" onPointerMove={trackPointer} onPointerLeave={resetPointer}>
+      <div className="hero-atmosphere" aria-hidden="true" />
+      <section id="top" className="hero page-width" aria-labelledby="hero-title">
+        <div className="hero-intro">
+          <p className="eyebrow"><span className="signal" /> Full-stack developer / Applied AI</p>
+          <h1 id="hero-title"><span className="hero-name">Arghyadip</span>{' '}<span className="hero-surname">Pakhira<span className="hero-period">.</span></span></h1>
+          <p className="hero-summary">I build web apps and AI systems, from semantic search to the tools people use to get things done.</p>
+          <div className="hero-actions">
+            <a className="primary-action" href="#projects">Explore my work <span aria-hidden="true">↓</span></a>
+            <a className="text-action" href={resume} target="_blank" rel="noreferrer">View résumé <Arrow diagonal /></a>
+          </div>
         </div>
-      </div>
 
-      <figure className="portrait">
-        <div className="portrait-frame" onPointerMove={movePortrait} onPointerLeave={resetPortrait}>
-          <img src={asset('Arghyadip_red.jpg')} alt="Arghyadip Pakhira smiling outdoors" width="768" height="1024" fetchPriority="high" />
-          <span className="portrait-ring" aria-hidden="true" />
-          <span className="portrait-cross portrait-cross-top" aria-hidden="true">+</span>
-          <span className="portrait-cross portrait-cross-bottom" aria-hidden="true">+</span>
-        </div>
-        <figcaption><span>@arghyadevs</span><span>Kolkata, India</span></figcaption>
-      </figure>
-    </section>
+        <figure className="portrait">
+          <div className="portrait-stage">
+            <div className="portrait-frame">
+              <img src={asset('Arghyadip_red.jpg')} alt="Arghyadip Pakhira smiling outdoors" width="768" height="1024" fetchPriority="high" />
+              <span className="portrait-ring" aria-hidden="true" />
+              <span className="portrait-scan" aria-hidden="true" />
+              <span className="portrait-cross portrait-cross-top" aria-hidden="true">+</span>
+              <span className="portrait-cross portrait-cross-bottom" aria-hidden="true">+</span>
+            </div>
+          </div>
+          <figcaption><span>@arghyadevs</span><span>Kolkata, India</span></figcaption>
+        </figure>
+      </section>
+    </div>
   )
 }
 
 function ProjectArchive({ openProject }: { openProject: (project: Project) => void }) {
   const [filter, setFilter] = useState<Filter>('All work')
+  const grid = useRef<HTMLDivElement>(null)
   const visibleProjects = projects.filter(project => filter === 'All work' || project.category === filter)
+
+  useEffect(() => {
+    if (!grid.current || !('IntersectionObserver' in window)) return
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        entry.target.classList.add('project-entered')
+        observer.unobserve(entry.target)
+      }
+    }, { threshold: 0.18 })
+    grid.current.querySelectorAll('.project-card:not(.project-entered)').forEach(card => observer.observe(card))
+    return () => observer.disconnect()
+  }, [filter])
 
   return (
     <section id="projects" className="page-section page-width" aria-labelledby="work-title">
@@ -123,7 +147,7 @@ function ProjectArchive({ openProject }: { openProject: (project: Project) => vo
       </div>
 
       <p className="visually-hidden" role="status">{visibleProjects.length} projects shown</p>
-      <div className="project-grid" data-featured={filter === 'All work'}>
+      <div className="project-grid" data-featured={filter === 'All work'} ref={grid}>
         {visibleProjects.map(project => (
           <article key={project.id} className="project-card" data-benchmark={Boolean(project.benchmark)}>
             <ProjectArt project={project} />
@@ -342,6 +366,7 @@ export default function Portfolio() {
     <div className="portfolio">
       <a className="skip-link" href="#main-content">Skip to content</a>
       <header className="site-header">
+        <div className="scroll-progress" aria-hidden="true" />
         <div className="page-width header-inner">
           <a className="wordmark" href="#top"><span aria-hidden="true">A<span>.</span></span> arghyadevs</a>
           <nav aria-label="Main navigation">
@@ -359,7 +384,7 @@ export default function Portfolio() {
       </header>
 
       <main id="main-content" tabIndex={-1}>
-        <div className="hero-background"><Hero /></div>
+        <Hero />
         <ProjectArchive openProject={openProject} />
         <About />
         <Testimonials />
