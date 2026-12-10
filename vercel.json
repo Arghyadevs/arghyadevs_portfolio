@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/articles", "destination": "/index.html" },
+    { "source": "/ai-powered-applications", "destination": "/index.html" },
+    { "source": "/SmartCitiesPage", "destination": "/index.html" }
+  ]
+}
