@@ -6,6 +6,7 @@ type Project = {
   category: typeof projectCategories[number]
   description: string
   detail: string
+  benchmark?: { result: string; context: string }
   stack: string[]
   repository?: string
   demo?: string
@@ -17,26 +18,52 @@ const github = 'https://github.com/Arghyadevs'
 
 export const projects: Project[] = [
   {
+    id: 'creaitr',
+    title: 'creAItr.',
+    category: 'AI & ML',
+    description: 'An AI creative workspace with document and news retrieval and live-streamed chat.',
+    detail: 'On a four-person team, I built the Flask backend that indexes PDF pages and RSS and NewsAPI articles in ChromaDB. A background job refreshes the news. I also implemented Server-Sent Events for streaming chat, using an NVIDIA-hosted model with automatic Gemini fallback.',
+    benchmark: {
+      result: '100% Recall@3 on 20 queries',
+      context: 'In a rerunnable benchmark of 20 hand-labeled queries on a single 20-page PDF, retrieval reached 100% Recall@3 and 0.92 mean reciprocal rank. Search averaged 81 ms on an Apple M4.',
+    },
+    stack: ['React', 'Flask', 'ChromaDB', 'MongoDB', 'Gemini'],
+    repository: 'https://github.com/aasaan-hainn/creAItr.',
+    demo: 'https://creaitr.vercel.app/',
+    artwork: 'workspace',
+    color: '#fca37d',
+  },
+  {
     id: 'neuralflix',
     title: 'NeuralFlix',
     category: 'AI & ML',
     description: 'Movie and TV recommendations that match the feel of a story.',
-    detail: 'NeuralFlix uses a transformer model to represent 1,048 movies and series as 768-dimensional embeddings. FAISS searches those vectors for similar themes and story descriptions, with a FastAPI backend and a Next.js interface for discovery.',
-    stack: ['Next.js', 'FastAPI', 'FAISS', 'Python'],
+    detail: 'I built a recommender over 1,778 movies and TV series using 768-dimensional all-mpnet-base-v2 embeddings of TMDB genres, cast, directors, plots, and keywords. The FastAPI endpoint runs exact cosine-similarity search with FAISS IndexFlatIP and returns ranked matches with reasons. I built the Next.js interface and proxy route for TMDB posters.',
+    benchmark: {
+      result: '1.8 ms P95 in local testing',
+      context: 'The search endpoint recorded 1.8 ms P95 latency across 50 local requests.',
+    },
+    stack: ['Next.js', 'FastAPI', 'FAISS', 'Sentence Transformers'],
     repository: `${github}/neuralflix`,
+    demo: 'https://neuralflix.arghyadevs.dev/',
     artwork: 'vectors',
     color: '#b7a0ff',
   },
   {
-    id: 'creaitr',
-    title: 'creAItr.',
+    id: 'algoguard',
+    title: 'AlgoGuard AI',
     category: 'AI & ML',
-    description: 'One workspace for brainstorming, organizing, and making things with AI.',
-    detail: 'A full-stack creative workspace with streaming AI chat, retrieval over project documents using ChromaDB, and Kanban boards. It brings video and photo editing, a drawing canvas, and a rich text editor into the same workspace.',
-    stack: ['React', 'Flask', 'ChromaDB', 'MongoDB'],
-    repository: `${github}/creAItr.`,
-    artwork: 'workspace',
-    color: '#fca37d',
+    description: 'A dashboard for auditing model fairness and comparing ways to reduce bias.',
+    detail: 'On a four-person team, I built the scikit-learn audit pipeline, FastAPI backend, and Next.js dashboard. The pipeline compares feature removal, reweighting, and random undersampling against logistic regression using statistical parity and equal-opportunity differences. I integrated a teammate’s C++ similarity-graph module, and Gemini summarizes the metrics in multiple languages.',
+    benchmark: {
+      result: '65–86% reduction in measured disparity',
+      context: 'On 2,000 synthetic records with injected label bias, mitigation reduced mean absolute statistical parity difference by 65–86% across 30 seeds. Accuracy moved from 79.4% to 77.0–78.2%.',
+    },
+    stack: ['scikit-learn', 'FastAPI', 'Next.js', 'C++', 'Gemini'],
+    repository: 'https://github.com/AlgoInfluencers/AlgoGuard-AI',
+    demo: 'https://algoguard.arghyadevs.dev/',
+    artwork: 'chart',
+    color: '#e0aaf4',
   },
   {
     id: 'waretrack',
@@ -82,18 +109,6 @@ export const projects: Project[] = [
     repository: `${github}/CampusSite`,
     artwork: 'campus',
     color: '#a1bcff',
-  },
-  {
-    id: 'algoguard',
-    title: 'AlgoGuard AI',
-    category: 'AI & ML',
-    description: 'A collaborative project for evaluating bias and fairness in machine learning.',
-    detail: 'Built for the GDG Solution Challenge, AlgoGuard focuses on giving teams a way to examine machine-learning models for fairness and potential bias.',
-    stack: ['Python', 'Machine learning'],
-    repository: 'https://github.com/algoinfluencers/gdg-solution-challenge',
-    demo: 'https://algoguard-gdg.vercel.app/',
-    artwork: 'chart',
-    color: '#e0aaf4',
   },
   {
     id: 'nextstep',

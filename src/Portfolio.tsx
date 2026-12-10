@@ -125,12 +125,13 @@ function ProjectArchive({ openProject }: { openProject: (project: Project) => vo
       <p className="visually-hidden" role="status">{visibleProjects.length} projects shown</p>
       <div className="project-grid" data-featured={filter === 'All work'}>
         {visibleProjects.map(project => (
-          <article key={project.id} className="project-card">
+          <article key={project.id} className="project-card" data-benchmark={Boolean(project.benchmark)}>
             <ProjectArt project={project} />
             <div className="project-body">
               <p className="project-category">{project.category}</p>
               <h3>{project.title}</h3>
               <p className="project-description">{project.description}</p>
+              {project.benchmark && <p className="project-result">{project.benchmark.result}</p>}
               <p className="project-stack">{project.stack.join(' / ')}</p>
               <button type="button" className="project-button" aria-label={`View ${project.title}`} onClick={() => openProject(project)} aria-haspopup="dialog">
                 <Arrow diagonal />
@@ -378,6 +379,12 @@ export default function Portfolio() {
                 <p className="eyebrow">{project.category}</p>
                 <h2 id="dialog-title">{project.title}</h2>
                 <p>{project.detail}</p>
+                {project.benchmark && (
+                  <div className="dialog-benchmark">
+                    <h3>Benchmark</h3>
+                    <p>{project.benchmark.context}</p>
+                  </div>
+                )}
                 <div className="stack-list">{project.stack.map(tool => <span key={tool}>{tool}</span>)}</div>
                 <div className="dialog-actions">
                   {project.repository && <a className="primary-action" href={project.repository} target="_blank" rel="noreferrer">View code <Arrow diagonal /></a>}
