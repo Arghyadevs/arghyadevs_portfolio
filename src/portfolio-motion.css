@@ -1,0 +1,164 @@
+.scroll-progress {
+  display: none;
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: linear-gradient(90deg, #82f0bf, var(--acid));
+  box-shadow: 0 0 12px #d4fc6e6a;
+  pointer-events: none;
+  transform-origin: left center;
+}
+
+.portrait-scan, .art-light {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.portrait-scan { inset: 13px; z-index: 2; }
+.art-light { inset: 0; }
+.art-light::before, .portrait-scan::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  content: '';
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio {
+    --ease-decelerate: cubic-bezier(.18, .76, .28, 1);
+    --ease-settle: cubic-bezier(.22, .82, .32, 1);
+  }
+
+  .hero-background::after {
+    position: absolute;
+    z-index: -1;
+    width: min(82vw, 840px);
+    aspect-ratio: 1;
+    top: 50%;
+    left: 50%;
+    background: radial-gradient(circle, #96f64a21, #5de09c0c 34%, transparent 69%);
+    content: '';
+    pointer-events: none;
+    transform: translate(
+      calc(-50% + (var(--pointer-x, .71) - .5) * 64vw),
+      calc(-50% + (var(--pointer-y, .48) - .5) * 420px)
+    );
+    transition: transform .36s var(--ease-decelerate);
+  }
+
+  .hero-name, .hero-surname {
+    animation: name-arrive .82s var(--ease-settle) both;
+  }
+
+  .hero-surname { animation-delay: .095s; }
+  .hero-summary { animation: rise-in .62s .18s var(--ease-settle) both; }
+  .hero-intro > .eyebrow { animation: rise-in .60s var(--ease-settle) both; }
+  .hero-actions { animation: rise-in .62s .26s var(--ease-settle) backwards; }
+  .portrait { animation: portrait-arrive 1s .06s var(--ease-settle) backwards; }
+  .portrait-ring { animation: portrait-orbit 3.6s .2s var(--ease-settle) backwards; }
+
+  .portrait-scan::before {
+    background: linear-gradient(transparent 42%, #deff9f08 45%, #dafa8482 50%, #deff9f0f 51%, transparent 68%);
+    animation: scan-portrait 2.6s .45s var(--ease-decelerate) both;
+  }
+
+  .project-entered { animation: rise-in .56s var(--ease-settle) backwards; }
+  .project-entered:nth-child(3n + 2) { animation-delay: .06s; }
+  .project-entered:nth-child(3n) { animation-delay: .12s; }
+  .portfolio-dialog[open] { animation: dialog-in .26s var(--ease-decelerate) backwards; }
+
+  .art-figure { transition: transform .62s var(--ease-settle); }
+  .project-card:is(:hover, :has(.project-button:focus-visible)) .art-figure { transform: scale(1.10); }
+  .project-card:has(.project-button:focus-visible) .art-light::before,
+  .project-card:hover .art-light::before {
+    background: linear-gradient(111deg, transparent 22%, color-mix(in srgb, var(--art) 36%, transparent) 45%, transparent 68%);
+    animation: art-sweep .85s var(--ease-settle) both;
+  }
+
+  .art-vectors i, .art-workspace i, .art-chart i {
+    transition: transform .68s var(--ease-settle);
+    transition-delay: calc(var(--step) * 22ms);
+  }
+
+  .project-card:is(:hover, :has(.project-button:focus-visible)) .art-vectors i {
+    transform: rotate(calc(var(--step) * 29deg + 12deg)) scaleY(.58);
+  }
+
+  .project-card:is(:hover, :has(.project-button:focus-visible)) .art-workspace i {
+    transform: translate(calc((var(--step) - 3) * 17%), calc((var(--step) - 3) * -15%)) skewY(-20deg);
+  }
+
+  .project-card:is(:hover, :has(.project-button:focus-visible)) .art-chart i {
+    transform-origin: bottom;
+    transform: scaleY(calc(1.26 - var(--step) * .045));
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress {
+      display: block;
+      animation: progress-fill linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .portrait-frame {
+    transform: rotateX(calc((.5 - var(--pointer-y, .5)) * 10deg)) rotateY(calc((var(--pointer-x, .5) - .5) * 17deg));
+    transition: transform .36s var(--ease-settle);
+  }
+
+  .hero-actions .primary-action > span {
+    transition: transform .22s var(--ease-settle);
+  }
+
+  .hero-actions .primary-action:hover > span { transform: translateY(4px); }
+
+  .project-button > span { transition: transform .25s var(--ease-settle); }
+  .project-card:hover .project-button > span { transform: translate(2px, -2px); }
+}
+
+@keyframes name-arrive {
+  from { transform: translateY(20px); opacity: .12; clip-path: inset(-35% 100% -35% -4%); }
+  to { transform: translateY(0); opacity: 1; clip-path: inset(-35% 0 -35% -4%); }
+}
+
+@keyframes rise-in {
+  from { transform: translateY(14px); opacity: .38; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes portrait-arrive {
+  from { opacity: .45; transform: translateX(14px) rotate(2deg) scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes portrait-orbit {
+  from { transform: rotate(-90deg) scale(.92); opacity: .2; }
+  to { transform: rotate(0) scale(1); opacity: 1; }
+}
+
+@keyframes scan-portrait {
+  from { transform: translateY(-100%); opacity: 0; }
+  27% { opacity: .8; }
+  75% { opacity: .52; }
+  to { transform: translateY(100%); opacity: 0; }
+}
+
+@keyframes art-sweep {
+  from { transform: translateX(-100%); opacity: 0; }
+  36% { opacity: .65; }
+  to { transform: translateX(100%); opacity: 0; }
+}
+
+@keyframes dialog-in {
+  from { opacity: .25; transform: translateY(10px) scale(.99); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes progress-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
