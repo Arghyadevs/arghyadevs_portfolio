@@ -55,12 +55,16 @@ function Arrow({ diagonal = false }: { diagonal?: boolean }) {
 
 function ProjectArt({ project }: { project: Project }) {
   return (
-    <div className={`project-art art-${project.artwork}`} style={{ '--art': project.color } as CSSProperties} aria-hidden="true">
-      <div className="art-figure">
-        {Array.from({ length: 7 }, (_, index) => (
-          <i key={index} style={{ '--step': index } as CSSProperties} />
-        ))}
-      </div>
+    <div className="project-art" style={{ '--art': project.color } as CSSProperties} aria-hidden="true">
+      <img
+        className="project-emblem"
+        src={asset(`project-emblems/${project.id}.webp`)}
+        alt=""
+        width="640"
+        height="480"
+        loading="lazy"
+        decoding="async"
+      />
       <span className="art-light" />
       <span className="art-corner art-corner-top" />
       <span className="art-corner art-corner-bottom" />
