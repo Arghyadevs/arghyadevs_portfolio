@@ -63,19 +63,6 @@
 }
 
 .wordmark { justify-self: start; gap: 11px; font-size: 17px; font-weight: 700; }
-.wordmark > span {
-  display: grid;
-  grid-auto-flow: column;
-  justify-content: center;
-  align-content: center;
-  width: 34px;
-  height: 34px;
-  color: var(--ink);
-  background: var(--acid);
-  font-size: 19px;
-  line-height: 1;
-}
-.wordmark > span span { color: #49601c; }
 .site-header nav { gap: clamp(16px, 3.2vw, 48px); }
 .site-header nav a, .footer-line a { color: var(--muted); font-size: 14px; }
 .site-header nav a:hover, .footer-line a:hover, .text-action:hover { color: var(--acid); }
