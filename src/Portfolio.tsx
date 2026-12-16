@@ -8,6 +8,7 @@ import {
   type PointerEvent,
 } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import HeroRobot from './HeroRobot'
 import { projectCategories, projects } from './projects'
 import Testimonials from './Testimonials'
 import './portfolio.css'
@@ -81,8 +82,10 @@ function resetPointer(event: PointerEvent<HTMLElement>) {
 }
 
 function Hero() {
+  const pointerArea = useRef<HTMLDivElement>(null)
+
   return (
-    <div className="hero-background" onPointerMove={trackPointer} onPointerLeave={resetPointer}>
+    <div ref={pointerArea} className="hero-background" onPointerMove={trackPointer} onPointerLeave={resetPointer}>
       <div className="hero-atmosphere" aria-hidden="true" />
       <section id="top" className="hero page-width" aria-labelledby="hero-title">
         <div className="hero-intro">
@@ -104,6 +107,7 @@ function Hero() {
               <span className="portrait-cross portrait-cross-top" aria-hidden="true">+</span>
               <span className="portrait-cross portrait-cross-bottom" aria-hidden="true">+</span>
             </div>
+            <HeroRobot pointerArea={pointerArea} />
           </div>
           <figcaption><span>@arghyadevs</span><span>Kolkata, India</span></figcaption>
         </figure>
