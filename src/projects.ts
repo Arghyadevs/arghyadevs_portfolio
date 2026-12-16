@@ -10,7 +10,6 @@ type Project = {
   stack: string[]
   repository?: string
   demo?: string
-  artwork: 'vectors' | 'workspace' | 'database' | 'chart' | 'memorial' | 'campus'
   color: string
 }
 
@@ -30,7 +29,6 @@ export const projects: Project[] = [
     stack: ['React', 'Flask', 'ChromaDB', 'MongoDB', 'Gemini'],
     repository: 'https://github.com/aasaan-hainn/creAItr.',
     demo: 'https://creaitr.vercel.app/',
-    artwork: 'workspace',
     color: '#fca37d',
   },
   {
@@ -46,7 +44,6 @@ export const projects: Project[] = [
     stack: ['Next.js', 'FastAPI', 'FAISS', 'Sentence Transformers'],
     repository: `${github}/neuralflix`,
     demo: 'https://neuralflix.arghyadevs.dev/',
-    artwork: 'vectors',
     color: '#b7a0ff',
   },
   {
@@ -62,7 +59,6 @@ export const projects: Project[] = [
     stack: ['scikit-learn', 'FastAPI', 'Next.js', 'C++', 'Gemini'],
     repository: 'https://github.com/AlgoInfluencers/AlgoGuard-AI',
     demo: 'https://algoguard.arghyadevs.dev/',
-    artwork: 'chart',
     color: '#e0aaf4',
   },
   {
@@ -73,7 +69,6 @@ export const projects: Project[] = [
     detail: 'PL/SQL packages handle reservations, shipments, and inter-warehouse transfers. Constraints, transaction logging, and row-level locking help keep stock levels consistent across concurrent operations.',
     stack: ['Oracle Database', 'PL/SQL', 'SQL'],
     repository: `${github}/WareTrack-Warehouse-Management-Database-System`,
-    artwork: 'database',
     color: '#81e8ce',
   },
   {
@@ -84,7 +79,6 @@ export const projects: Project[] = [
     detail: 'PivotTables, charts, and slicers let viewers compare monthly sales, regional revenue, order status, and sales channels. The dashboard also breaks down purchase patterns by customer age group and gender.',
     stack: ['Excel', 'PivotTables', 'Data visualization'],
     repository: `${github}/Sales-Data-Analysis`,
-    artwork: 'chart',
     color: '#cfef85',
   },
   {
@@ -96,7 +90,6 @@ export const projects: Project[] = [
     stack: ['Next.js', 'TypeScript', 'Framer Motion'],
     repository: `${github}/Indian-Army`,
     demo: 'https://indian-army-love.vercel.app/',
-    artwork: 'memorial',
     color: '#f2bc73',
   },
   {
@@ -107,7 +100,6 @@ export const projects: Project[] = [
     detail: 'The static React site organizes campus information in a responsive interface. It uses lazy-loaded routes and a GitHub Actions pipeline for deployment to AWS S3.',
     stack: ['React', 'Vite', 'AWS S3', 'GitHub Actions'],
     repository: `${github}/CampusSite`,
-    artwork: 'campus',
     color: '#a1bcff',
   },
   {
@@ -118,7 +110,6 @@ export const projects: Project[] = [
     detail: 'The React frontend guides visitors through an assessment and presents suggested career paths with salary and growth information. This prototype simulates the recommendations in the browser.',
     stack: ['React', 'Tailwind CSS', 'Vite'],
     repository: `${github}/Nextstep.AI`,
-    artwork: 'workspace',
     color: '#a8b8ff',
   },
   {
@@ -129,7 +120,6 @@ export const projects: Project[] = [
     detail: 'The responsive interface centers on tracking well-being over time through a dedicated web workspace.',
     stack: ['React', 'Tailwind CSS', 'Node.js'],
     demo: 'https://horizonease.vercel.app/',
-    artwork: 'memorial',
     color: '#f2b0c7',
   },
   {
@@ -140,7 +130,6 @@ export const projects: Project[] = [
     detail: 'A Tkinter interface handles registration, local model training, attendance logging, and CSV export. The project uses OpenCV Haar cascades for face detection and an LBPH model for recognition.',
     stack: ['Python', 'OpenCV', 'Tkinter'],
     repository: `${github}/AttendaFace`,
-    artwork: 'vectors',
     color: '#9ed8ea',
   },
 ]

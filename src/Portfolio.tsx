@@ -8,15 +8,18 @@ import {
   type PointerEvent,
 } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import HeroRobot from './HeroRobot'
 import { projectCategories, projects } from './projects'
 import Testimonials from './Testimonials'
 import './portfolio.css'
 import './portfolio-motion.css'
+import './portfolio-brand.css'
 
 const email = 'arghyadip.info@gmail.com'
 const github = 'https://github.com/Arghyadevs'
 const linkedin = 'https://www.linkedin.com/in/arghyadip-pakhira'
 const asset = (path: string) => `${import.meta.env.BASE_URL}assets/${path}`
+const brandMark = asset('arghyadevs-mark.png')
 const resume = asset('public/assets/Arghyadip_Pakhira_CV.pdf')
 
 type Project = (typeof projects)[number]
@@ -52,12 +55,16 @@ function Arrow({ diagonal = false }: { diagonal?: boolean }) {
 
 function ProjectArt({ project }: { project: Project }) {
   return (
-    <div className={`project-art art-${project.artwork}`} style={{ '--art': project.color } as CSSProperties} aria-hidden="true">
-      <div className="art-figure">
-        {Array.from({ length: 7 }, (_, index) => (
-          <i key={index} style={{ '--step': index } as CSSProperties} />
-        ))}
-      </div>
+    <div className="project-art" style={{ '--art': project.color } as CSSProperties} aria-hidden="true">
+      <img
+        className="project-emblem"
+        src={asset(`project-emblems/${project.id}.webp`)}
+        alt=""
+        width="640"
+        height="480"
+        loading="lazy"
+        decoding="async"
+      />
       <span className="art-light" />
       <span className="art-corner art-corner-top" />
       <span className="art-corner art-corner-bottom" />
@@ -81,9 +88,12 @@ function resetPointer(event: PointerEvent<HTMLElement>) {
 }
 
 function Hero() {
+  const pointerArea = useRef<HTMLDivElement>(null)
+
   return (
-    <div className="hero-background" onPointerMove={trackPointer} onPointerLeave={resetPointer}>
+    <div ref={pointerArea} className="hero-background" onPointerMove={trackPointer} onPointerLeave={resetPointer}>
       <div className="hero-atmosphere" aria-hidden="true" />
+      <div className="hero-traces" aria-hidden="true"><i /><i /><i /></div>
       <section id="top" className="hero page-width" aria-labelledby="hero-title">
         <div className="hero-intro">
           <p className="eyebrow"><span className="signal" /> Full-stack developer / Applied AI</p>
@@ -104,6 +114,7 @@ function Hero() {
               <span className="portrait-cross portrait-cross-top" aria-hidden="true">+</span>
               <span className="portrait-cross portrait-cross-bottom" aria-hidden="true">+</span>
             </div>
+            <HeroRobot pointerArea={pointerArea} />
           </div>
           <figcaption><span>@arghyadevs</span><span>Kolkata, India</span></figcaption>
         </figure>
@@ -132,6 +143,11 @@ function ProjectArchive({ openProject }: { openProject: (project: Project) => vo
 
   return (
     <section id="projects" className="page-section page-width" aria-labelledby="work-title">
+      <div className="brand-divider" aria-hidden="true">
+        <span className="brand-divider-line" />
+        <img src={brandMark} alt="" width="28" height="28" />
+        <span className="brand-divider-line" />
+      </div>
       <div className="section-heading work-heading">
         <div>
           <p className="eyebrow"><span className="section-mark" /> Project archive</p>
@@ -274,7 +290,7 @@ function Contact() {
         </form>
       </div>
       <div className="footer-line">
-        <span>Arghyadip Pakhira</span>
+        <span className="footer-brand"><img src={brandMark} alt="" width="26" height="26" /> Arghyadip Pakhira</span>
         <div>
           <a href={github}>GitHub <Arrow diagonal /></a>
           <a href={linkedin}>LinkedIn <Arrow diagonal /></a>
@@ -368,7 +384,10 @@ export default function Portfolio() {
       <header className="site-header">
         <div className="scroll-progress" aria-hidden="true" />
         <div className="page-width header-inner">
-          <a className="wordmark" href="#top"><span aria-hidden="true">A<span>.</span></span> arghyadevs</a>
+          <a className="wordmark" href="#top">
+            <span className="wordmark-icon"><img src={brandMark} alt="" width="34" height="34" /></span>
+            arghyadevs
+          </a>
           <nav aria-label="Main navigation">
             <a href="#projects">Work</a>
             <a href="#about">About</a>

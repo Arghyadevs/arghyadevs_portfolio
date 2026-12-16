@@ -69,30 +69,12 @@
   .project-entered:nth-child(3n) { animation-delay: .12s; }
   .portfolio-dialog[open] { animation: dialog-in .26s var(--ease-decelerate) backwards; }
 
-  .art-figure { transition: transform .62s var(--ease-settle); }
-  .project-card:is(:hover, :has(.project-button:focus-visible)) .art-figure { transform: scale(1.10); }
+  .project-emblem { transition: transform .62s var(--ease-settle); }
+  .project-card:is(:hover, :has(.project-button:focus-visible)) .project-emblem { transform: translateY(-5px) rotate(-4deg) scale(1.09); }
   .project-card:has(.project-button:focus-visible) .art-light::before,
   .project-card:hover .art-light::before {
     background: linear-gradient(111deg, transparent 22%, color-mix(in srgb, var(--art) 36%, transparent) 45%, transparent 68%);
     animation: art-sweep .85s var(--ease-settle) both;
-  }
-
-  .art-vectors i, .art-workspace i, .art-chart i {
-    transition: transform .68s var(--ease-settle);
-    transition-delay: calc(var(--step) * 22ms);
-  }
-
-  .project-card:is(:hover, :has(.project-button:focus-visible)) .art-vectors i {
-    transform: rotate(calc(var(--step) * 29deg + 12deg)) scaleY(.58);
-  }
-
-  .project-card:is(:hover, :has(.project-button:focus-visible)) .art-workspace i {
-    transform: translate(calc((var(--step) - 3) * 17%), calc((var(--step) - 3) * -15%)) skewY(-20deg);
-  }
-
-  .project-card:is(:hover, :has(.project-button:focus-visible)) .art-chart i {
-    transform-origin: bottom;
-    transform: scaleY(calc(1.26 - var(--step) * .045));
   }
 
   @supports (animation-timeline: scroll()) {
